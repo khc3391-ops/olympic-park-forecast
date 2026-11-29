@@ -1299,7 +1299,7 @@ const FN={'KSPO DOME':['체조경기장','Gymnastics Arena','体操竞技场'],'
 const ad=vt('서울 송파구 올림픽로 424 올림픽공원 내','424 Olympic-ro, Songpa-gu, Seoul, inside Olympic Park','首尔松坡区奥林匹克路424 奥林匹克公园内')+' '+esc(ven(venue,ko))+(FN?' ('+vt(FN[0],FN[1],FN[2])+')':'');
 return `<details class="vxWay"><summary>${vt('오시는 길','Directions','前往方式')}<span>${esc(ven(venue,ko))}</span></summary>
 <div class="r"><b>${vt('주소','Address','地址')}</b><span>${ad}</span></div>
-<div class="r"><b>${vt('자가용','Car','自驾')}</b><span>${vt('내비','Navi','导航')} “${esc(ven(venue,ko))}”${lot?' · '+lot[0]:''}</span></div>
+<div class="r"><b>${vt('자가용','Car','自驾')}</b><span>${vt('내비','Navi','导航')} “${esc(({P5:'올림픽공원 P5주차장',P2:'올림픽공원 주차장P2',P7:'올림픽공원 주차장P7',P6:'올림픽공원 SK올림픽핸드볼경기장 주차장'})[lot&&lot[0]]||ven(venue,ko))}”</span></div>
 ${bs?`<div class="r"><b>${vt('버스','Bus','公交')}</b><span>${esc(vt(bs[1],bs[2],BSTZ[bk]||bs[2]))} · ${wk(bw[bk][0])}</span></div>`:''}
 <div class="r"><b>${vt('지하철','Subway','地铁')}</b><span>${SN[0]} ${SN[1]} ${vt(SN[2]+'번 출구','Exit '+SN[2],SN[2]+'号出口')} · ${wk(w[sk][0])}</span></div>
 <button class="vxCp" data-a="copy">${vt('주소 복사','Copy address','复制地址')}</button></details>`}
